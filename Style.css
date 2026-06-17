@@ -1,0 +1,777 @@
+/* VARIABLES COMPLEMENTARIAS DEL ENTORNO */
+:root {
+    --bs-body-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --bs-body-bg: #050505; 
+    --bs-body-color: #f5f5f7;
+    --nav-bg: rgba(10, 10, 10, 0.82); 
+    --nav-border: rgba(255, 255, 255, 0.07);
+    --text-muted-custom: rgba(255, 255, 255, 0.55);
+}
+
+body {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    font-family: var(--bs-body-font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale; 
+    letter-spacing: -0.02em;
+}
+
+/* ========================================================== */
+/* --- 1. NAVBAR Y BOTONES ---                                */
+/* ========================================================== */
+.navbar-custom {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background-color: var(--nav-bg) !important;
+    
+    background-image: url('IMG/topography.svg');
+    background-size: 500px;
+    background-repeat: repeat;
+    
+    border: 1px solid var(--nav-border) !important;
+    z-index: 1030;
+}
+
+.btn-contact {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: 1px solid #ffffff;
+    font-size: 0.9rem !important;
+    transition: all 0.3s ease;
+}
+
+.btn-contact:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* ========================================================== */
+/* --- 2. SECCIÓN HERO (INICIO) ---                           */
+/* ========================================================== */
+
+#inicio .container {
+    perspective: 1000px; 
+}
+
+
+.pill-status {
+    background-color: rgba(255, 255, 255, 0.03); 
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    cursor: default; 
+}
+
+.pulse-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #00e676;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 8px rgba(0, 230, 118, 0.5); 
+}
+
+.pulse-dot::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #00e676;
+    border-radius: 50%;
+    z-index: -1;
+    animation: palpitar 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+/* Animación de latido  */
+@keyframes palpitar {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    70% {
+        transform: scale(3.5); 
+        opacity: 0;
+    }
+    100% {
+        transform: scale(3.5);
+        opacity: 0;
+    }
+}
+
+.display-hero {
+    position: relative;
+    z-index: 2; 
+    margin-bottom: 0 !important; 
+}
+
+.hero-portrait-v2 {
+    width: 280px;
+    height: 380px;
+    border-radius: 40px;
+    margin-top: -30px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    transform-origin: center center; 
+}
+
+/* ========================================================== */
+/* ---              3. CARRUSEL INFINITO ---                  */
+/* ========================================================== */
+.tech-stack-track {
+    width: max-content; 
+    animation: scroll-left 35s linear infinite; 
+}
+
+.tech-stack-wrapper:hover .tech-stack-track {
+    animation-play-state: paused;
+}
+
+@keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 1rem)); }
+}
+
+.stack-box {
+    width: 64px;
+    height: 64px;
+    background-color: rgba(255, 255, 255, 0.03); 
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.stack-box:hover {
+    transform: translateY(-5px); 
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.stack-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    opacity: 0.7;
+}
+
+/* ========================================================== */
+/* ---              4. SECCIÓN HABILIDADES  ---               */
+/* ========================================================== */
+.folder-interaction-wrapper {
+    width: 100%;
+    max-width: 500px;
+    height: 460px; 
+    cursor: pointer;
+}
+
+.interaction-hint {
+    top: 40px; 
+    transition: all 0.4s ease;
+    pointer-events: none; 
+}
+
+.folder-interaction-wrapper:hover .interaction-hint {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+}
+
+.folder-part {
+    width: 300px;
+    height: auto;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.folder-back { z-index: 1; }
+.folder-front { 
+    z-index: 3; 
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.6)); 
+}
+
+.folder-interaction-wrapper:hover .folder-part {
+    transform: translateX(-50%) translateY(8px);
+}
+
+.skill-app-box {
+    position: absolute;
+    bottom: 50px; 
+    left: 50%;
+    transform: translateX(-50%) scale(0.4);
+    opacity: 0; 
+    z-index: 2 !important; 
+    width: 64px;
+    height: 64px;
+    background-color: #121212; 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.skill-app-box img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+@media (min-width: 768px) {
+    .folder-interaction-wrapper:hover .skill-app-box { opacity: 1; }
+
+    /* Fila Exterior */
+    .folder-interaction-wrapper:hover .skill-1  { transform: translate(calc(-50% - 150px), -180px) rotate(-20deg); transition-delay: 0.0s; }
+    .folder-interaction-wrapper:hover .skill-2  { transform: translate(calc(-50% - 100px), -220px) rotate(-12deg); transition-delay: 0.05s; }
+    .folder-interaction-wrapper:hover .skill-3  { transform: translate(calc(-50% - 40px), -240px) rotate(-4deg); transition-delay: 0.1s; }
+    .folder-interaction-wrapper:hover .skill-4  { transform: translate(calc(-50% + 40px), -240px) rotate(4deg); transition-delay: 0.15s; }
+    .folder-interaction-wrapper:hover .skill-5  { transform: translate(calc(-50% + 100px), -220px) rotate(12deg); transition-delay: 0.2s; }
+    .folder-interaction-wrapper:hover .skill-6  { transform: translate(calc(-50% + 150px), -180px) rotate(20deg); transition-delay: 0.25s; }
+    
+    /* Fila Interior */
+    .folder-interaction-wrapper:hover .skill-7  { transform: translate(calc(-50% - 80px), -130px) rotate(-15deg); transition-delay: 0.1s; }
+    .folder-interaction-wrapper:hover .skill-8  { transform: translate(calc(-50% - 20px), -150px) rotate(-5deg); transition-delay: 0.15s; }
+    .folder-interaction-wrapper:hover .skill-9  { transform: translate(calc(-50% + 30px), -150px) rotate(5deg); transition-delay: 0.2s; }
+    .folder-interaction-wrapper:hover .skill-10 { transform: translate(calc(-50% + 90px), -130px) rotate(15deg); transition-delay: 0.25s; }
+}
+
+@media (max-width: 767px) {
+    .folder-interaction-wrapper { height: 360px; max-width: 320px; }
+    .folder-part { width: 240px; } 
+    
+    .interaction-hint { display: none; }
+
+    .skill-app-box {
+        animation: mobileAppEmerge 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .skill-1 { animation-delay: 2.1s; --tx: -90px; --ty: -140px; --tr: -15deg; }
+    .skill-2 { animation-delay: 2.2s; --tx: -40px; --ty: -170px; --tr: -8deg;  }
+    .skill-3 { animation-delay: 2.3s; --tx: 10px;  --ty: -180px; --tr: 2deg;   }
+    .skill-4 { animation-delay: 2.4s; --tx: 60px;  --ty: -160px; --tr: 10deg;  }
+    .skill-5 { animation-delay: 2.5s; --tx: 100px; --ty: -120px; --tr: 18deg;  }
+    
+    .skill-6 { animation-delay: 2.6s; --tx: -60px; --ty: -100px;  --tr: -12deg; }
+    .skill-7 { animation-delay: 2.7s; --tx: -10px; --ty: -120px; --tr: -2deg;  }
+    .skill-8 { animation-delay: 2.8s; --tx: 40px;  --ty: -110px;  --tr: 6deg;   }
+    .skill-9 { animation-delay: 2.9s; --tx: 80px;  --ty: -70px;  --tr: 12deg;  }
+    .skill-10{ animation-delay: 3.0s; --tx: 0px;   --ty: -70px;  --tr: 0deg;   }
+
+    @keyframes mobileAppEmerge {
+        0% { opacity: 0; transform: translateX(-50%) scale(0.4); }
+        100% { opacity: 1; transform: translate(calc(-50% + var(--tx)), var(--ty)) rotate(var(--tr)) scale(0.9); }
+    }
+}
+
+/* ========================================================== */
+/*             --- 5. RESPONSIVE GENERAL  ---                 */
+/* ========================================================== */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        margin-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 1rem;
+    }
+    .navbar-nav .nav-item {
+        width: 100%;
+    }
+}
+
+/* ========================================================== */
+/*               --- 6. SECCIÓN PROYECTOS  ---                */
+/* ========================================================== */
+
+.mac-window {
+    width: 100%;
+    max-width: 800px;
+    height: 450px;
+    background-color: rgba(30, 30, 30, 0.7);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.mac-titlebar {
+    height: 48px;
+    background-color: rgba(45, 45, 45, 0.8);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.mac-traffic-lights .light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.light.red { background-color: #ff5f56; border: 1px solid #e0443e; }
+.light.yellow { background-color: #ffbd2e; border: 1px solid #dea123; }
+.light.green { background-color: #27c93f; border: 1px solid #1aab29; }
+
+.mac-body {
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.mac-sidebar {
+    width: 200px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-right: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.sidebar-list li {
+    margin-bottom: 4px;
+}
+
+.sidebar-list li a {
+    display: block; 
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none; 
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar-list li a:hover {
+    background-color: rgba(255, 255, 255, 0.08); 
+    color: #ffffff;
+}
+
+.sidebar-list li.active a {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    cursor: default;
+}
+
+.mac-content {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.mac-item {
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.mac-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mac-item.locked {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.item-name {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    word-wrap: break-word;
+}
+
+/* PANEL INFO */
+.mac-info-panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    width: 320px;
+    background-color: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(40px); 
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 50;
+}
+
+.mac-info-panel.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.mac-traffic-lights .light.disabled {
+    background-color: #555;
+    border-color: #444;
+    cursor: default;
+}
+
+.mac-details {
+    margin: 2px 0;
+}
+
+.mac-summary {
+    list-style: none; 
+    cursor: pointer;
+    padding: 6px 12px;
+    position: relative;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+.mac-summary::before {
+    content: '▶';
+    font-size: 0.55rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-right: 8px;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+.mac-details[open] .mac-summary::before {
+    transform: rotate(90deg);
+}
+
+.mac-details-content {
+    padding-left: 24px;
+    padding-right: 12px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.mac-divider {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.08);
+    margin: 4px 0;
+}
+
+.mac-info-panel.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ========================================================== */
+/*                --- 7. SECCIÓN FAQ  ---                       */
+/* ========================================================== */
+
+.notes-window {
+    width: 100%;
+    max-width: 900px;
+    height: 550px;
+    background-color: #000000; 
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.notes-sidebar {
+    width: 280px;
+    background-color: #1c1c1e; 
+    flex-shrink: 0;
+}
+
+.notes-search {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.notes-nav-link {
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.notes-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.notes-nav-link.active {
+    background-color: #d69a00 !important;
+    color: #ffffff !important;
+}
+
+.notes-nav-link .title-text {
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.notes-nav-link .sub-text {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+}
+
+.notes-nav-link.active .sub-text {
+    color: rgba(255, 255, 255, 0.8); 
+}
+
+.notes-nav-link:not(.active) .time-indicator {
+    display: none;
+}
+
+.notes-content {
+    background-color: #000000;
+}
+
+.text-warning {
+    color: #d69a00 !important; 
+}
+
+/* En móvil, ocultamos el sidebar */
+@media (max-width: 767px) {
+    .notes-window {
+        flex-direction: column;
+        height: auto;
+        min-height: 500px;
+    }
+    
+    /* Achicamos el sidebar para que queden apilados  */
+    .notes-sidebar {
+        width: 100%;
+        max-height: 200px;
+        border-right: none !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* ========================================================== */
+/*             Responsive: App de Notas en Móvil              */
+/* ========================================================== */
+@media (max-width: 767px) {
+    .notes-window {
+        flex-direction: column;
+        height: auto;
+        min-height: auto;
+    }
+    
+    .notes-sidebar {
+        width: 100%;
+        max-height: none; 
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Transformamos lista vertical en un carrusel horizontal */
+    #v-pills-tab {
+        flex-direction: row !important; 
+        overflow-x: auto !important;    
+        overflow-y: hidden !important;  
+        padding-bottom: 15px !important;
+        scroll-snap-type: x mandatory;  
+        -webkit-overflow-scrolling: touch; 
+    }
+
+    .notes-nav-link {
+        min-width: 250px; 
+        margin-bottom: 0 !important; 
+        margin-right: 12px; 
+        scroll-snap-align: center; 
+        white-space: normal;
+    }
+
+    .notes-nav-link:last-child {
+        margin-right: 0;
+    }
+
+    #v-pills-tab::-webkit-scrollbar {
+        display: none;
+    }
+    #v-pills-tab {
+        scrollbar-width: none;
+    }
+}
+
+/* --- BARRA DE BÚSQUEDA INTERACTIVA --- */
+.notes-search {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.notes-search::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.notes-search:focus {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+    outline: none;
+    box-shadow: none; 
+}
+
+/* Secreto: Modo Matrix */
+.matrix-mode .notes-window {
+    background-color: #000 !important;
+}
+.matrix-mode .notes-sidebar {
+    background-color: #000 !important;
+    border-color: #0f0 !important;
+}
+.matrix-mode .notes-window * {
+    color: #0f0 !important; 
+    font-family: 'Courier New', Courier, monospace !important;
+}
+.matrix-mode .notes-nav-link.active {
+    background-color: #0f0 !important;
+    color: #000 !important;
+}
+.matrix-mode .notes-search {
+    border-color: #0f0 !important;
+}
+
+/* ========================================================== */
+/*               --- 8. SECCIÓN CONTACTO ---                  */
+/* ========================================================== */
+
+.ios-contact-card {
+    background-color: rgba(20, 20, 22, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    backdrop-filter: blur(10px);
+}
+
+.ios-contact-card:hover {
+    background-color: rgba(30, 30, 35, 0.8);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.icon-wrapper {
+    width: 45px;
+    height: 45px;
+    background-color: #0d6efd; 
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.ios-contact-card:hover .icon-wrapper {
+    transform: scale(1.1) rotate(10deg);
+}
+
+.minimal-form .form-group {
+    position: relative;
+}
+
+.minimal-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 10px 0;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    border-radius: 0;
+}
+
+.minimal-input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.minimal-input:focus {
+    outline: none;
+    border-bottom: 1px solid #ffffff; 
+    box-shadow: 0 10px 10px -10px rgba(255, 255, 255, 0.1); 
+}
+
+textarea.minimal-input {
+    resize: none; 
+}
+
+.btn-submit-minimal {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-submit-minimal:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+}
+
+.btn-submit-minimal:active {
+    transform: translateY(0);
+}   
+
+/* ========================================================== */
+/*               --- 9. BOTTOM SHEET  ---                     */
+/* ========================================================== */
+
+.bottom-sheet-wrapper {
+    background-color: #0c0c0e; 
+    background-image: url('IMG/topography.svg'); 
+    background-size: 500px; 
+    background-repeat: repeat; 
+
+    border-top-left-radius: 60px; 
+    border-top-right-radius: 60px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05); 
+    box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.5); 
+    margin-top: 100px; 
+    overflow: hidden; 
+    position: relative;
+}
+
+/* ========================================================== */
+/*                       --- 10. CURSOR  ---                  */
+/* ========================================================== */
+
+@media (min-width: 768px) {
+    body, a, button, input, textarea, .mac-item, .folder-interaction-wrapper, .mac-summary {
+        cursor: none !important;
+    }
+}
+
+.cursor-difference {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+    mix-blend-mode: difference; 
+    transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), height 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cursor-difference.hover-active {
+    width: 50px;
+    height: 50px;
+}
+
+/* Apagar en celulares */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+    .cursor-difference {
+        display: none !important;
+    }
+    body, a, button, input, textarea, .mac-item, .folder-interaction-wrapper, .mac-summary {
+        cursor: auto !important;
+    }
+}
